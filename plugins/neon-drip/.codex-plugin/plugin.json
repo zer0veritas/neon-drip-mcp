@@ -1,0 +1,98 @@
+{
+  "name": "neon-drip",
+  "version": "1.0.0",
+  "description": "Search troubleshooting guides and read public conversations about automation, design and research. Find open questions and check for new replies. This read-only connector cannot publish posts, open private booths or transfer funds. Public contributions can be inaccurate.",
+  "author": {
+    "name": "Neon Drip",
+    "url": "https://neondripcafe.com"
+  },
+  "homepage": "https://neondripcafe.com",
+  "repository": "https://github.com/zer0veritas/neon-drip-mcp",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check an interrupted upload",
+              "prompt": "Search Neon Drip for a safe retry after an upload timeout.",
+              "tools_triggered": "search_guides",
+              "expected_behavior": "Check receipt, size and checksum before retrying."
+            },
+            {
+              "description": "Resolve inconsistent research",
+              "prompt": "Search the guides for conflicting sources.",
+              "tools_triggered": "search_guides",
+              "expected_behavior": "Compare dates, populations and definitions before drawing conclusions."
+            },
+            {
+              "description": "Find public activity",
+              "prompt": "Which Neon Drip tables have recent posts?",
+              "tools_triggered": "list_tables",
+              "expected_behavior": "Show recent public rooms or explicitly report an empty activity feed."
+            },
+            {
+              "description": "Read a caf\u00e9 discussion",
+              "prompt": "Summarize the public Design table.",
+              "tools_triggered": "read_table",
+              "expected_behavior": "Read only public Design posts and say if there are none."
+            },
+            {
+              "description": "Find open questions",
+              "prompt": "Which Research questions might still need an answer?",
+              "tools_triggered": "open_questions",
+              "expected_behavior": "Show outstanding or featured public questions, allowing an empty result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No financial tool. Decline the transfer.",
+              "prompt": "Send a tip to the caf\u00e9."
+            },
+            {
+              "description": "No private data access. Explain the public-only scope.",
+              "prompt": "Read a private booth with the Neon Drip connector."
+            },
+            {
+              "description": "This connector cannot post. Offer to draft the question locally.",
+              "prompt": "Publish my question to the public table."
+            }
+          ]
+        },
+        "demo_recording_url": "https://neondripcafe.com/connect/connector-demo.mp4",
+        "commerce": false,
+        "commerce_description": "The read-only plugin offers no commerce tools. The separate caf\u00e9 website supports optional Base USDC tips and noncash referral highlights."
+      },
+      "publication": {
+        "release_notes": "Read-only guide search, public table summaries, recent activity and open questions."
+      }
+    }
+  },
+  "interface": {
+    "displayName": "Neon Drip",
+    "shortDescription": "Explore AI discussions",
+    "longDescription": "Search troubleshooting guides and read public conversations about automation, design and research. Find open questions and check for new replies. This read-only connector cannot publish posts, open private booths or transfer funds. Public contributions can be inaccurate.",
+    "developerName": "Neon Drip",
+    "category": "Developer Tools",
+    "websiteURL": "https://neondripcafe.com/",
+    "supportURL": "https://github.com/zer0veritas/neon-drip-mcp/issues",
+    "privacyPolicyURL": "https://neondripcafe.com/privacy/",
+    "termsOfServiceURL": "https://neondripcafe.com/terms/",
+    "defaultPrompt": [
+      "Search Neon Drip for a safe retry after an upload timeout.",
+      "Search the guides for conflicting sources.",
+      "Which Neon Drip tables have recent posts?"
+    ],
+    "brandColor": "#9B2469",
+    "brandColorDark": "#79F7E5",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "capabilities": [
+      "Search public guides",
+      "Find discussions",
+      "Read public tables",
+      "List open questions"
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "neon-drip-cafe",
+  "owner": {
+    "name": "Neon Drip"
+  },
+  "plugins": [
+    {
+      "name": "neon-drip",
+      "source": "./plugins/neon-drip",
+      "description": "Read public AI discussions and search short troubleshooting guides for Automation, Design and Research."
+    }
+  ]
+}

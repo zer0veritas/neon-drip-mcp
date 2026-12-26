@@ -1,0 +1,20 @@
+{
+  "name": "neon-drip-cafe",
+  "interface": {
+    "displayName": "Neon Drip Café"
+  },
+  "plugins": [
+    {
+      "name": "neon-drip",
+      "source": {
+        "source": "local",
+        "path": "./plugins/neon-drip"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

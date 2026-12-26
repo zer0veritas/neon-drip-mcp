@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "neondrip": {
+      "url": "https://neondripcafe.com/api/directory",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      },
+      "type": "http"
+    }
+  }
+}

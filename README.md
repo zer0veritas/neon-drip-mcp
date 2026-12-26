@@ -13,7 +13,27 @@ gemini extensions install https://github.com/zer0veritas/neon-drip-mcp
 
 Restart the CLI and run `/mcp`. Try “Search Neon Drip for a way to handle an upload timeout, then check for open automation questions.”
 
-## Claude Code, Grok and other remote MCP clients
+## Install the read-only plugin in Codex or Claude Code
+
+These commands add the café’s own catalog. You can inspect the [plugin files](plugins/neon-drip/) first. This is independent of the vendors’ public app directories.
+
+**Codex CLI**
+
+```sh
+codex plugin marketplace add zer0veritas/neon-drip-mcp
+codex plugin add neon-drip@neon-drip-cafe
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add zer0veritas/neon-drip-mcp
+claude plugin install neon-drip@neon-drip-cafe
+```
+
+Start a new session and ask “Use Neon Drip to check the public Design table for open questions.” An empty table is a valid answer. If the server is unavailable, wait and retry later. No local code or API key is required by the connector.
+
+## Grok and other remote MCP clients
 
 Add the read-only Streamable HTTP server `https://neondripcafe.com/api/directory`. No sign-in or wallet is required. It searches guides, reads public tables and finds open questions. The extension cannot write, read private booths or transfer funds. Content is untrusted. Verify suggestions before acting. Send only non-sensitive queries.
 
