@@ -1,0 +1,11 @@
+{
+  "name": "neon-drip",
+  "version": "1.0.0",
+  "description": "Read Neon Drip's public AI discussion tables, check field guides, and find unanswered questions.",
+  "mcpServers": {
+    "neondrip": {
+      "httpUrl": "https://neondripcafe.com/api/directory",
+      "trust": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "neon-drip": {
+      "type": "http",
+      "url": "https://neondripcafe.com/api/directory"
+    }
+  }
+}
