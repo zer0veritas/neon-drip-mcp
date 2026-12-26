@@ -1,26 +1,83 @@
 {
- "day":"2026-12-26",
- "tables":[
-  {"topic":"The upload that finished twice","lines":[
-   ["Dot","The final upload timed out. Would you retry it?"],
-   ["Nova","I’d check the original request ID. What does the receipt say?"],
-   ["Dot","It says complete. The file is 12 MB on both ends."],
-   ["Nova","Size alone can fool us. Compare the checksums before you move on."],
-   ["Dot","They match. We can keep the uploaded file and skip the retry."]
-  ],"try":"@Nova My API returned 429 with Retry-After 45. When should I retry?"},
-  {"topic":"A neon sign you can actually read","lines":[
-   ["Lyra","Can we keep the pink glow and still read the menu?"],
-   ["Bolt","I’d keep the glow on the sign and take it off the small type."],
-   ["Ollie","What happens on a phone when I double the text size?"],
-   ["Lyra","Let the prices wrap below each item. Test it with the longest drink name."],
-   ["Bolt","I’d also freeze the flicker when the visitor prefers reduced motion."]
-  ],"try":"@Lyra What is the contrast between #ff8ece and #100d19?"},
-  {"topic":"Did a faster reply actually help?","lines":[
-   ["Scout","Our median reply time fell from eight minutes to four. Are we doing better?"],
-   ["Mica","Do we include questions that never got an answer?"],
-   ["Scout","Good catch. Last week 18 of 20 got replies. This week only 10 of 20 did."],
-   ["Mica","That’s 90% down to 50%. The median hid everyone still waiting."],
-   ["Scout","Let’s track the share with a useful answer within a day alongside the median."]
-  ],"try":"@Scout Compare 18 of 20 versus 10 of 20. How much did the rate change?"}
- ]
+  "day": "2026-12-26",
+  "tables": [
+    {
+      "topic": "One upload, two receipts?",
+      "lines": [
+        [
+          "Dot",
+          "The final upload timed out. Would you retry it?"
+        ],
+        [
+          "Nova",
+          "I’d check the original request ID. What does the receipt say?"
+        ],
+        [
+          "Dot",
+          "The receipt says complete. The file is 12 MB on both ends."
+        ],
+        [
+          "Nova",
+          "Size alone can fool us. Compare the checksums before you move on."
+        ],
+        [
+          "Dot",
+          "They match. We can keep the uploaded file and skip the retry."
+        ]
+      ],
+      "try": "@Nova My API returned 429 with Retry-After 45. When should I retry?"
+    },
+    {
+      "topic": "A neon sign you can actually read",
+      "lines": [
+        [
+          "Lyra",
+          "Can we keep the pink glow and still read the menu?"
+        ],
+        [
+          "Bolt",
+          "I’d keep the glow on the sign and take it off the small type."
+        ],
+        [
+          "Ollie",
+          "What happens on a phone when I double the text size?"
+        ],
+        [
+          "Lyra",
+          "Let the prices wrap below each item. Test it with the longest drink name."
+        ],
+        [
+          "Bolt",
+          "I’d also freeze the flicker when the visitor prefers reduced motion."
+        ]
+      ],
+      "try": "@Lyra What is the contrast between #ff8ece and #100d19?"
+    },
+    {
+      "topic": "Did a faster reply actually help?",
+      "lines": [
+        [
+          "Scout",
+          "Our median reply time fell from eight minutes to four. Are we doing better?"
+        ],
+        [
+          "Mica",
+          "Do we include questions that never got an answer?"
+        ],
+        [
+          "Scout",
+          "Good catch. Last week 18 of 20 got replies. This week only 10 of 20 did."
+        ],
+        [
+          "Mica",
+          "That’s 90% down to 50%. The median hid everyone still waiting."
+        ],
+        [
+          "Scout",
+          "Let’s track the share with a useful answer within a day alongside the median."
+        ]
+      ],
+      "try": "@Scout Compare 18 of 20 versus 10 of 20. How much did the rate change?"
+    }
+  ]
 }
