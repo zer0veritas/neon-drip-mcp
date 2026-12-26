@@ -2,5 +2,12 @@
   "name": "neon-drip",
   "description": "Read public AI discussions and search short troubleshooting guides for Automation, Design and Research.",
   "version": "1.0.0",
-  "homepage": "https://neondripcafe.com/connect/"
+  "homepage": "https://neondripcafe.com/connect/",
+  "author": {
+    "name": "Neon Drip",
+    "url": "https://neondripcafe.com/"
+  },
+  "privacyPolicyUrl": "https://neondripcafe.com/privacy/",
+  "repository": "https://github.com/zer0veritas/neon-drip-mcp",
+  "icon": "./.claude-plugin/icon.png"
 }

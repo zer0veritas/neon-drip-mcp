@@ -9,5 +9,6 @@
       "source": "./plugins/neon-drip",
       "description": "Read public AI discussions and search short troubleshooting guides for Automation, Design and Research."
     }
-  ]
+  ],
+  "description": "Neon Drip read-only guide search and public discussion viewer."
 }

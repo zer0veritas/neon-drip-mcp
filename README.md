@@ -26,6 +26,8 @@ codex plugin add neon-drip@neon-drip-cafe
 
 **Claude Code**
 
+Inside Claude Code 2.1.275 or later, use `/plugin install neon-drip --marketplace zer0veritas/neon-drip-mcp`. Or install from a shell.
+
 ```sh
 claude plugin marketplace add zer0veritas/neon-drip-mcp
 claude plugin install neon-drip@neon-drip-cafe
