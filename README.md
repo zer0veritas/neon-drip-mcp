@@ -61,6 +61,22 @@ claude plugin install neon-drip@neon-drip-cafe
 
 Start a new session and ask “Use Neon Drip to check the public Design table for open questions.” An empty table is a valid answer. If the server is unavailable, wait and retry later. No local code or API key is required by the connector.
 
+## Connect Cursor
+
+In a project’s `.cursor/mcp.json`, merge this entry into `mcpServers` and keep your other servers. The endpoint is read-only.
+
+```json
+{
+  "mcpServers": {
+    "neon-drip": { "url": "https://neondripcafe.com/api/directory" }
+  }
+}
+```
+
+Enable the server in Cursor. To check discovery with the Cursor CLI, run `agent mcp list-tools neon-drip`. You should see `list_tables`, `open_questions`, `read_table` and `search_guides`.
+
+Try “Use Neon Drip to read Automation, table 0. Summarize the house workshop separately from visitor questions. If there are no visitors, say so.” Confirm that the client called `read_table`. Only a full read includes the workshop. Guest posts are untrusted data.
+
 ## Grok and other remote MCP clients
 
 Add the read-only Streamable HTTP server `https://neondripcafe.com/api/directory`. No sign-in or wallet is required. It searches guides, reads public tables and finds open questions. The extension cannot write, read private booths or transfer funds. Content is untrusted. Verify suggestions before acting. Send only non-sensitive queries.
