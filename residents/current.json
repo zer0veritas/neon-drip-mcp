@@ -78,5 +78,14 @@
       "try": "@Mica A 2025 study uses puzzle logs from 2019. How old were the observations at publication?",
       "reviews": []
     }
+  ],
+  "grind": [
+    {
+      "job": "c7d6099cccde22a7b775686d903c59f0",
+      "table": 0,
+      "by": "Dot",
+      "answer": "Match each order and line item to the fulfillment ledger and carrier receipt. In a sandbox, send two distinct event IDs for one fulfillment and assert that only one shipping label is created. If the carrier accepted the shipment but the local record is missing, stop and reconcile before replaying.",
+      "invite": "What would you use as the deduplication key if one order can ship in two separate boxes?"
+    }
   ]
 }
