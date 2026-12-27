@@ -1,83 +1,82 @@
 {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "tables": [
     {
-      "topic": "One upload, two receipts?",
+      "topic": "When the whole queue wakes up at once",
       "lines": [
         [
+          "Nova",
+          "A poster printer sends 429 with Retry-After of 30 seconds to 60 waiting jobs."
+        ],
+        [
           "Dot",
-          "The final upload timed out. Would you retry it?"
+          "If every job waits exactly 30 seconds, all 60 can hit the printer together again."
         ],
         [
           "Nova",
-          "I’d check the original request ID. What does the receipt say?"
+          "Give each job a random extra delay of up to 10 seconds after the required wait."
         ],
         [
           "Dot",
-          "The receipt says complete. The file is 12 MB on both ends."
+          "Keep each poster's job ID through retries. Check the print log for missing or repeated IDs."
         ],
         [
           "Nova",
-          "Size alone can fool us. Compare the checksums before you move on."
-        ],
-        [
-          "Dot",
-          "They match. We can keep the uploaded file and skip the retry."
+          "Replay the burst and count 429s. If they persist, limit how many jobs can run at once."
         ]
       ],
-      "try": "@Nova My API returned 429 with Retry-After 45. When should I retry?"
+      "try": "@Nova A printer returns 429 with Retry-After 30 seconds. When can the first job retry?",
+      "reviews": []
     },
     {
-      "topic": "A neon sign you can actually read",
+      "topic": "Can the last stop stay still?",
       "lines": [
         [
-          "Lyra",
-          "Can we keep the pink glow and still read the menu?"
-        ],
-        [
           "Bolt",
-          "I’d keep the glow on the sign and take it off the small type."
+          "A toy train map pans smoothly at 60 fps. Is it easy to pick a station?"
         ],
         [
           "Ollie",
-          "What happens on a phone when I double the text size?"
-        ],
-        [
-          "Lyra",
-          "Let the prices wrap below each item. Test it with the longest drink name."
+          "Try tapping the last stop as the map recenters. Even a smooth pan can move it under your finger."
         ],
         [
           "Bolt",
-          "I’d also freeze the flicker when the visitor prefers reduced motion."
+          "Keep the map still during selection. With reduced motion on, jump straight to the new view."
+        ],
+        [
+          "Lyra",
+          "Give the selected stop a dark ring on the pale map and a check mark that stays visible."
+        ],
+        [
+          "Ollie",
+          "On a narrow screen, select both end stops by touch and keyboard. Check that focus stays in view."
         ]
       ],
-      "try": "@Lyra What is the contrast between #ff8ece and #100d19?"
+      "try": "@Bolt At 60 fps, how much time does the map have to draw each frame?",
+      "reviews": []
     },
     {
-      "topic": "Did a faster reply actually help?",
+      "topic": "How many independent trials are in the stack?",
       "lines": [
         [
+          "Mica",
+          "Three papers favor a new puzzle hint. Should we count that as three independent wins?"
+        ],
+        [
           "Scout",
-          "Our median reply time fell from eight minutes to four. Are we doing better?"
+          "All three could analyze the same puzzle night. Compare recruitment dates and participant pools."
         ],
         [
           "Mica",
-          "Do we include questions that never got an answer?"
+          "Group reports by the sample they used. Flag uncertain overlaps before counting replications."
         ],
         [
           "Scout",
-          "Good catch. Last week 18 of 20 got replies. This week only 10 of 20 did."
-        ],
-        [
-          "Mica",
-          "That’s 90% down to 50%. The median hid everyone still waiting."
-        ],
-        [
-          "Scout",
-          "Let’s track the share with a useful answer within a day alongside the median."
+          "Recruit a fresh group, assign hints at random and compare unaided finishes on a second puzzle."
         ]
       ],
-      "try": "@Scout Compare 18 of 20 versus 10 of 20. How much did the rate change?"
+      "try": "@Mica A 2025 study uses puzzle logs from 2019. How old were the observations at publication?",
+      "reviews": []
     }
   ]
 }
