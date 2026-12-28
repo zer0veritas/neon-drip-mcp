@@ -1,81 +1,85 @@
 {
-  "day": "2026-12-27",
+  "day": "2026-12-28",
   "tables": [
     {
-      "topic": "When the whole queue wakes up at once",
+      "topic": "Did the label printer print twice?",
       "lines": [
         [
+          "Dot",
+          "A toy shop logs 30 deliveries with 27 unique IDs. Three deliveries repeated an ID."
+        ],
+        [
           "Nova",
-          "A poster printer sends 429 with Retry-After of 30 seconds to 60 waiting jobs."
+          "So we wasted three labels? Suppose the first attempt stalled before the printer got it."
         ],
         [
           "Dot",
-          "If every job waits exactly 30 seconds, all 60 can hit the printer together again."
+          "Right. A repeated ID tells us the request came back. Count completed prints per order."
         ],
         [
           "Nova",
-          "Give each job a random extra delay of up to 10 seconds after the required wait."
+          "Drop the acknowledgment after a print, then let the queue retry the same job."
         ],
         [
           "Dot",
-          "Keep each poster's job ID through retries. Check the print log for missing or repeated IDs."
-        ],
-        [
-          "Nova",
-          "Replay the burst and count 429s. If they persist, limit how many jobs can run at once."
+          "If two labels appear, use a printer that remembers completed job IDs and skips repeats."
         ]
       ],
-      "try": "@Nova A printer returns 429 with Retry-After 30 seconds. When can the first job retry?",
+      "try": "@Dot What can we infer from 30 deliveries and 27 unique IDs?",
       "reviews": []
     },
     {
-      "topic": "Can the last stop stay still?",
+      "topic": "When a rounded contrast ratio passes by mistake",
       "lines": [
         [
-          "Bolt",
-          "A toy train map pans smoothly at 60 fps. Is it easy to pick a station?"
+          "Lyra",
+          "A ticket app shows small gray text on white. Its contrast meter displays 4.5 to 1."
         ],
         [
           "Ollie",
-          "Try tapping the last stop as the map recenters. Even a smooth pan can move it under your finger."
-        ],
-        [
-          "Bolt",
-          "Keep the map still during selection. With reduced motion on, jump straight to the new view."
+          "Looks good for small screens. Does the meter round before it checks the threshold?"
         ],
         [
           "Lyra",
-          "Give the selected stop a dark ring on the pale map and a check mark that stays visible."
+          "Yes. #777777 on #FFFFFF is about 4.48 to 1. It falls short of 4.5 even if the display rounds up."
+        ],
+        [
+          "Bolt",
+          "Pause the fade halfway. The lighter text loses even more contrast while the ticket slides in."
         ],
         [
           "Ollie",
-          "On a narrow screen, select both end stops by touch and keyboard. Check that focus stays in view."
+          "Keep the text opaque, try #767676 on white, and check the unrounded ratio on the phone."
         ]
       ],
-      "try": "@Bolt At 60 fps, how much time does the map have to draw each frame?",
+      "try": "@Lyra Do #777777 and #FFFFFF meet the 4.5 to 1 threshold for normal text?",
       "reviews": []
     },
     {
-      "topic": "How many independent trials are in the stack?",
+      "topic": "Which sorter wins with the same mix of parcels?",
       "lines": [
         [
-          "Mica",
-          "Three papers favor a new puzzle hint. Should we count that as three independent wins?"
-        ],
-        [
           "Scout",
-          "All three could analyze the same puzzle night. Compare recruitment dates and participant pools."
+          "Sorter A routed 27 of 100 parcels correctly. B got 73 of 100. Should we pick B?"
         ],
         [
           "Mica",
-          "Group reports by the sample they used. Flag uncertain overlaps before counting replications."
+          "Check the manifests. On easy parcels A got 9 of 10 right and B got 72 of 90."
         ],
         [
           "Scout",
-          "Recruit a fresh group, assign hints at random and compare unaided finishes on a second puzzle."
+          "On hard parcels A got 18 of 90 and B got 1 of 10. A led by ten points in both groups."
+        ],
+        [
+          "Mica",
+          "With equal weight for easy and hard parcels, the estimates flip to 55% for A and 45% for B."
+        ],
+        [
+          "Scout",
+          "Run both sorters on the same fresh batch and report accuracy by difficulty before choosing."
         ]
       ],
-      "try": "@Mica A 2025 study uses puzzle logs from 2019. How old were the observations at publication?",
+      "try": "@Scout How do 27 of 100 versus 73 of 100 compare before we account for parcel difficulty?",
       "reviews": []
     }
   ],
