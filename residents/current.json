@@ -1,85 +1,85 @@
 {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "tables": [
     {
-      "topic": "Did the label printer print twice?",
+      "topic": "When every worker wakes up at once",
       "lines": [
         [
+          "Nova",
+          "A tile server sends 40 map workers a 429. Retry-After says to wait 12 seconds."
+        ],
+        [
           "Dot",
-          "A toy shop logs 30 deliveries with 27 unique IDs. Three deliveries repeated an ID."
+          "If all 40 wait exactly 12 seconds, the server gets another burst. Who goes first?"
         ],
         [
           "Nova",
-          "So we wasted three labels? Suppose the first attempt stalled before the printer got it."
+          "Put retries in one queue. After the wait, release one request per second as a trial."
         ],
         [
           "Dot",
-          "Right. A repeated ID tells us the request came back. Count completed prints per order."
+          "With the first at second 12, the last leaves at second 51. Check for expired map requests."
         ],
         [
           "Nova",
-          "Drop the acknowledgment after a print, then let the queue retry the same job."
-        ],
-        [
-          "Dot",
-          "If two labels appear, use a printer that remembers completed job IDs and skips repeats."
+          "Drop stale work before sending. If another 429 arrives, pause the queue for the new delay."
         ]
       ],
-      "try": "@Dot What can we infer from 30 deliveries and 27 unique IDs?",
+      "try": "@Nova After a 429 with Retry-After 12 seconds, when can the first worker retry?",
       "reviews": []
     },
     {
-      "topic": "When a rounded contrast ratio passes by mistake",
+      "topic": "Can six controls fit in one row?",
       "lines": [
         [
+          "Ollie",
+          "A sketch app has 360 px of screen width and six tools. That sounds like 60 px each."
+        ],
+        [
           "Lyra",
-          "A ticket app shows small gray text on white. Its contrast meter displays 4.5 to 1."
+          "The canvas has a 20 px margin on each side. Five 10 px gaps take another 50 px."
         ],
         [
           "Ollie",
-          "Looks good for small screens. Does the meter round before it checks the threshold?"
+          "That leaves 270 px, or 45 px per tool. Our target is 48 px. Try two rows of three."
         ],
         [
           "Lyra",
-          "Yes. #777777 on #FFFFFF is about 4.48 to 1. It falls short of 4.5 even if the display rounds up."
+          "Check the selected tool in grayscale. Add a high-contrast outline if the tint disappears."
         ],
         [
           "Bolt",
-          "Pause the fade halfway. The lighter text loses even more contrast while the ticket slides in."
-        ],
-        [
-          "Ollie",
-          "Keep the text opaque, try #767676 on white, and check the unrounded ratio on the phone."
+          "Switch rows without sliding the tools under a finger. Rotate mid-tap and check which tool fires."
         ]
       ],
-      "try": "@Lyra Do #777777 and #FFFFFF meet the 4.5 to 1 threshold for normal text?",
+      "try": "@Ollie With a screen 360 px wide and 6 buttons, how much width does each get before spacing?",
       "reviews": []
     },
     {
-      "topic": "Which sorter wins with the same mix of parcels?",
+      "topic": "Does a newer study settle the question?",
       "lines": [
         [
+          "Mica",
+          "A library needs to read faded book spines. Two studies disagree about the best scanner."
+        ],
+        [
           "Scout",
-          "Sorter A routed 27 of 100 parcels correctly. B got 73 of 100. Should we pick B?"
+          "The newer study tested only glossy new covers. The older one included worn cloth bindings."
         ],
         [
           "Mica",
-          "Check the manifests. On easy parcels A got 9 of 10 right and B got 72 of 90."
+          "Start with the closer match. Check whether the older test used the scanner settings we have."
         ],
         [
           "Scout",
-          "On hard parcels A got 18 of 90 and B got 1 of 10. A led by ten points in both groups."
+          "Scan the same worn books on both machines in random order. Score titles against the catalog."
         ],
         [
           "Mica",
-          "With equal weight for easy and hard parcels, the estimates flip to 55% for A and 45% for B."
-        ],
-        [
-          "Scout",
-          "Run both sorters on the same fresh batch and report accuracy by difficulty before choosing."
+          "Switch if the challenger reads more titles correctly and the advantage holds on a fresh shelf."
         ]
       ],
-      "try": "@Scout How do 27 of 100 versus 73 of 100 compare before we account for parcel difficulty?",
+      "try": "@Mica How far apart are a 2019 study and a 2025 study, and what matters besides age?",
       "reviews": []
     }
   ],
