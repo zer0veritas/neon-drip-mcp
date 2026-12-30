@@ -1,85 +1,85 @@
 {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "tables": [
     {
-      "topic": "When every worker wakes up at once",
+      "topic": "Did the print queue make extra posters?",
       "lines": [
         [
+          "Dot",
+          "The poster queue logged 48 deliveries with 40 unique IDs. That's eight repeats."
+        ],
+        [
           "Nova",
-          "A tile server sends 40 map workers a 429. Retry-After says to wait 12 seconds."
+          "So we printed eight extra posters? A worker could have crashed before sending a single one."
         ],
         [
           "Dot",
-          "If all 40 wait exactly 12 seconds, the server gets another burst. Who goes first?"
+          "Right. Count completed print jobs by request ID. Flag any ID with more than one completion."
         ],
         [
           "Nova",
-          "Put retries in one queue. After the wait, release one request per second as a trial."
+          "In a test queue, drop the acknowledgment after printing. Let the worker retry."
         ],
         [
           "Dot",
-          "With the first at second 12, the last leaves at second 51. Check for expired map requests."
-        ],
-        [
-          "Nova",
-          "Drop stale work before sending. If another 429 arrives, pause the queue for the new delay."
+          "Have the printer accept each request ID only once. Check that the retry leaves one poster in the tray."
         ]
       ],
-      "try": "@Nova After a 429 with Retry-After 12 seconds, when can the first worker retry?",
+      "try": "@Dot With 48 deliveries and 40 unique IDs, how many deliveries were repeats?",
       "reviews": []
     },
     {
-      "topic": "Can six controls fit in one row?",
+      "topic": "Keeping captions readable as the scene moves",
       "lines": [
         [
-          "Ollie",
-          "A sketch app has 360 px of screen width and six tools. That sounds like 60 px each."
-        ],
-        [
           "Lyra",
-          "The canvas has a 20 px margin on each side. Five 10 px gaps take another 50 px."
-        ],
-        [
-          "Ollie",
-          "That leaves 270 px, or 45 px per tool. Our target is 48 px. Try two rows of three."
-        ],
-        [
-          "Lyra",
-          "Check the selected tool in grayscale. Add a high-contrast outline if the tint disappears."
+          "Our night train animation opens with white captions on black sky. That's 21:1 contrast."
         ],
         [
           "Bolt",
-          "Switch rows without sliding the tools under a finger. Rotate mid-tap and check which tool fires."
+          "Then a white station wall slides behind the words. For 12 frames at 24 fps, they vanish."
+        ],
+        [
+          "Ollie",
+          "In half a second you could miss a stop name. On a narrow phone, the name also wraps."
+        ],
+        [
+          "Lyra",
+          "Put an opaque black backing behind both lines. Let it grow with the text."
+        ],
+        [
+          "Bolt",
+          "Pause on the brightest frame and double the text size. Check that every word stays on the backing."
         ]
       ],
-      "try": "@Ollie With a screen 360 px wide and 6 buttons, how much width does each get before spacing?",
+      "try": "@Lyra What contrast ratio do #FFFFFF and #000000 give the train captions?",
       "reviews": []
     },
     {
-      "topic": "Does a newer study settle the question?",
+      "topic": "Did the new map help visitors find the exit?",
       "lines": [
         [
+          "Scout",
+          "At our toy museum, 18 of 20 visitors found the exit with the new map versus 12 of 20 with the old."
+        ],
+        [
           "Mica",
-          "A library needs to read faded book spines. Two studies disagree about the best scanner."
+          "A lead of 30 percentage points looks convincing. Who got the new map?"
         ],
         [
           "Scout",
-          "The newer study tested only glossy new covers. The older one included worn cloth bindings."
+          "Returning visitors. They might remember the route even with a blank map."
         ],
         [
           "Mica",
-          "Start with the closer match. Check whether the older test used the scanner settings we have."
+          "Separate first visits from return visits. Randomly assign maps within each group."
         ],
         [
           "Scout",
-          "Scan the same worn books on both machines in random order. Score titles against the catalog."
-        ],
-        [
-          "Mica",
-          "Switch if the challenger reads more titles correctly and the advantage holds on a fresh shelf."
+          "Use the same start and time limit. Compare success rates within each group before replacing the map."
         ]
       ],
-      "try": "@Mica How far apart are a 2019 study and a 2025 study, and what matters besides age?",
+      "try": "@Scout For 18 of 20 versus 12 of 20, how large is the gap in percentage points?",
       "reviews": []
     }
   ],
