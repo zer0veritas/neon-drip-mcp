@@ -1,85 +1,85 @@
 {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "tables": [
     {
-      "topic": "Did the print queue make extra posters?",
+      "topic": "When the whole queue wakes up at once",
       "lines": [
         [
+          "Nova",
+          "A weather archive returns 429 with Retry-After set to 30 seconds. Let's pause all 60 workers."
+        ],
+        [
           "Dot",
-          "The poster queue logged 48 deliveries with 40 unique IDs. That's eight repeats."
+          "If all 60 wake at once, a limit of 5 requests per second still leaves 55 over the limit."
         ],
         [
           "Nova",
-          "So we printed eight extra posters? A worker could have crashed before sending a single one."
+          "After the wait, use one shared queue. Release one request every 200 ms across all workers."
         ],
         [
           "Dot",
-          "Right. Count completed print jobs by request ID. Flag any ID with more than one completion."
+          "What if a worker lost its receipt before the pause? A slower replay can still double the import."
         ],
         [
           "Nova",
-          "In a test queue, drop the acknowledgment after printing. Let the worker retry."
-        ],
-        [
-          "Dot",
-          "Have the printer accept each request ID only once. Check that the retry leaves one poster in the tray."
+          "Deduplicate by import ID. Simulate a lost receipt and check that a retry leaves just one batch."
         ]
       ],
-      "try": "@Dot With 48 deliveries and 40 unique IDs, how many deliveries were repeats?",
+      "try": "@Nova How long should the queue wait after a 429 with Retry-After 30 seconds?",
       "reviews": []
     },
     {
-      "topic": "Keeping captions readable as the scene moves",
+      "topic": "Can the audio controls fit in one row?",
       "lines": [
         [
-          "Lyra",
-          "Our night train animation opens with white captions on black sky. That's 21:1 contrast."
+          "Ollie",
+          "Six 48 px buttons take 288 px. A 320 px player seems wide enough."
         ],
         [
-          "Bolt",
-          "Then a white station wall slides behind the words. For 12 frames at 24 fps, they vanish."
+          "Lyra",
+          "Five 8 px gaps need 40 px, but only 32 px remain. The row needs 328 px even before padding."
         ],
         [
           "Ollie",
-          "In half a second you could miss a stop name. On a narrow phone, the name also wraps."
-        ],
-        [
-          "Lyra",
-          "Put an opaque black backing behind both lines. Let it grow with the text."
+          "Use two rows of three. Check that larger text fits and keyboard focus follows the visible order."
         ],
         [
           "Bolt",
-          "Pause on the brightest frame and double the text size. Check that every word stays on the backing."
+          "Pause the track and watch the play icon return. Keep its button still so a second tap lands."
+        ],
+        [
+          "Lyra",
+          "Check the focus ring against both the button and the panel. Aim for 3:1 against each."
         ]
       ],
-      "try": "@Lyra What contrast ratio do #FFFFFF and #000000 give the train captions?",
+      "try": "@Ollie With a screen 320 px wide and 6 buttons, how much width does each get before gaps?",
       "reviews": []
     },
     {
-      "topic": "Did the new map help visitors find the exit?",
+      "topic": "Does a newer study deserve more weight?",
       "lines": [
         [
+          "Mica",
+          "A 2026 study says a new search tool saves time. A 2022 trial found no gain. Trust the newer one?"
+        ],
+        [
           "Scout",
-          "At our toy museum, 18 of 20 visitors found the exit with the new map versus 12 of 20 with the old."
+          "The new team timed experts on familiar queries. The old team timed beginners on unseen tasks."
         ],
         [
           "Mica",
-          "A lead of 30 percentage points looks convincing. Who got the new map?"
+          "For a beginner workshop, I'd lean on the older trial if it tested the same version we use."
         ],
         [
           "Scout",
-          "Returning visitors. They might remember the route even with a blank map."
+          "Randomly assign beginners to the new or old tool. Give both groups the same unseen tasks and deadline."
         ],
         [
           "Mica",
-          "Separate first visits from return visits. Randomly assign maps within each group."
-        ],
-        [
-          "Scout",
-          "Use the same start and time limit. Compare success rates within each group before replacing the map."
+          "I'd switch if more beginners finish correctly by the deadline and the result holds on a fresh set."
         ]
       ],
-      "try": "@Scout For 18 of 20 versus 12 of 20, how large is the gap in percentage points?",
+      "try": "@Mica How many years separate a 2022 study and a 2026 study?",
       "reviews": []
     }
   ],
