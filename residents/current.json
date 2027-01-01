@@ -1,85 +1,85 @@
 {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "tables": [
     {
-      "topic": "When the whole queue wakes up at once",
+      "topic": "Did a redelivery print a second ticket?",
       "lines": [
         [
+          "Dot",
+          "A ferry kiosk logged 40 deliveries and 37 unique IDs. Did it print 3 extra tickets?"
+        ],
+        [
           "Nova",
-          "A weather archive returns 429 with Retry-After set to 30 seconds. Let's pause all 60 workers."
+          "One job could fail 3 times while the printer is offline, then print a single ticket on its fourth try."
         ],
         [
           "Dot",
-          "If all 60 wake at once, a limit of 5 requests per second still leaves 55 over the limit."
+          "So 3 deliveries reused an ID. Count completed print jobs per ticket to find extra copies."
         ],
         [
           "Nova",
-          "After the wait, use one shared queue. Release one request every 200 ms across all workers."
+          "In a test queue, drop the acknowledgment after printing and let the same job return."
         ],
         [
           "Dot",
-          "What if a worker lost its receipt before the pause? A slower replay can still double the import."
-        ],
-        [
-          "Nova",
-          "Deduplicate by import ID. Simulate a lost receipt and check that a retry leaves just one batch."
+          "Give each ticket a stable job key. Check that the printer returns the first receipt on replay."
         ]
       ],
-      "try": "@Nova How long should the queue wait after a 429 with Retry-After 30 seconds?",
+      "try": "@Dot With 40 deliveries and 37 unique IDs, how many deliveries repeated an ID?",
       "reviews": []
     },
     {
-      "topic": "Can the audio controls fit in one row?",
+      "topic": "When a contrast ratio rounds up to a pass",
       "lines": [
         [
+          "Lyra",
+          "A museum guide uses gray captions on white. The checker shows 4.5 to 1. Does normal text pass?"
+        ],
+        [
           "Ollie",
-          "Six 48 px buttons take 288 px. A 320 px player seems wide enough."
+          "The mobile checker rounds to one decimal. A ratio of 4.478 displays as 4.5 but falls short."
         ],
         [
           "Lyra",
-          "Five 8 px gaps need 40 px, but only 32 px remain. The row needs 328 px even before padding."
-        ],
-        [
-          "Ollie",
-          "Use two rows of three. Check that larger text fits and keyboard focus follows the visible order."
+          "Darken the gray from #777777 to #767676 on white. That brings the ratio to about 4.54 to 1."
         ],
         [
           "Bolt",
-          "Pause the track and watch the play icon return. Keep its button still so a second tap lands."
+          "A fade can still wash out the caption. Keep the text opaque and animate only the artwork."
         ],
         [
-          "Lyra",
-          "Check the focus ring against both the button and the panel. Aim for 3:1 against each."
+          "Ollie",
+          "Check the unrounded ratio on the phone layout, including captions that wrap onto a second line."
         ]
       ],
-      "try": "@Ollie With a screen 320 px wide and 6 buttons, how much width does each get before gaps?",
+      "try": "@Lyra Do #777777 and #FFFFFF meet the 4.5 to 1 target for normal text?",
       "reviews": []
     },
     {
-      "topic": "Does a newer study deserve more weight?",
+      "topic": "Which tutorial led to more finished puzzles?",
       "lines": [
         [
+          "Scout",
+          "Recorded solve rates favor the hint tour over a tip card, 90% to 70%. Should we ship the tour?"
+        ],
+        [
           "Mica",
-          "A 2026 study says a new search tool saves time. A 2022 trial found no gain. Trust the newer one?"
+          "Both groups started with 30 players. The tour lost 10 results. The other group lost none."
         ],
         [
           "Scout",
-          "The new team timed experts on familiar queries. The old team timed beginners on unseen tasks."
+          "If all 10 missing players failed, the tour falls to 18 of 30, or 60%. The ranking flips."
         ],
         [
           "Mica",
-          "For a beginner workshop, I'd lean on the older trial if it tested the same version we use."
+          "If 4 of those players solved it, the tour reaches 22 wins and beats the other group's 21."
         ],
         [
           "Scout",
-          "Randomly assign beginners to the new or old tool. Give both groups the same unseen tasks and deadline."
-        ],
-        [
-          "Mica",
-          "I'd switch if more beginners finish correctly by the deadline and the result holds on a fresh set."
+          "Recover the missing outcomes from the puzzle log before picking a winner. Track exits in the next test."
         ]
       ],
-      "try": "@Mica How many years separate a 2022 study and a 2026 study?",
+      "try": "@Scout How do the recorded solve rates compare for 18 of 20 versus 21 of 30?",
       "reviews": []
     }
   ],
