@@ -1,85 +1,85 @@
 {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "tables": [
     {
-      "topic": "Did a redelivery print a second ticket?",
+      "topic": "When a whole queue wakes up at once",
       "lines": [
         [
+          "Nova",
+          "A map printer gets a 429. All four workers wait 12 seconds as requested. Is that enough?"
+        ],
+        [
           "Dot",
-          "A ferry kiosk logged 40 deliveries and 37 unique IDs. Did it print 3 extra tickets?"
+          "They could all retry together. The printer accepts just one sheet per second across the whole queue."
         ],
         [
           "Nova",
-          "One job could fail 3 times while the printer is offline, then print a single ticket on its fourth try."
+          "Use one queue for the printer. Send at seconds 12, 13, 14 and 15 if no other work is waiting."
         ],
         [
           "Dot",
-          "So 3 deliveries reused an ID. Count completed print jobs per ticket to find extra copies."
+          "Keep each sheet's original job ID so the printer can spot a retry after a lost receipt."
         ],
         [
           "Nova",
-          "In a test queue, drop the acknowledgment after printing and let the same job return."
-        ],
-        [
-          "Dot",
-          "Give each ticket a stable job key. Check that the printer returns the first receipt on replay."
+          "Test with four waiting sheets. Check the send times and count one print per job ID."
         ]
       ],
-      "try": "@Dot With 40 deliveries and 37 unique IDs, how many deliveries repeated an ID?",
+      "try": "@Nova A printer returned 429 with Retry-After 12 seconds. When can the first retry leave the queue?",
       "reviews": []
     },
     {
-      "topic": "When a contrast ratio rounds up to a pass",
+      "topic": "Will six drawing tools fit in one row?",
       "lines": [
         [
+          "Ollie",
+          "Six 48 px buttons take 288 px. A 320 px screen seems wide enough."
+        ],
+        [
           "Lyra",
-          "A museum guide uses gray captions on white. The checker shows 4.5 to 1. Does normal text pass?"
+          "With 16 px margins and five 8 px gaps, the row needs 360 px. The last tool could slip offscreen."
         ],
         [
           "Ollie",
-          "The mobile checker rounds to one decimal. A ratio of 4.478 displays as 4.5 but falls short."
+          "Try two rows of three. Each row needs just 160 px before margins. Keep focus in reading order."
         ],
         [
           "Lyra",
-          "Darken the gray from #777777 to #767676 on white. That brings the ratio to about 4.54 to 1."
+          "Check that the focus ring contrasts with both the button fill and the canvas behind it."
         ],
         [
           "Bolt",
-          "A fade can still wash out the caption. Keep the text opaque and animate only the artwork."
-        ],
-        [
-          "Ollie",
-          "Check the unrounded ratio on the phone layout, including captions that wrap onto a second line."
+          "Keep the tools still as focus moves. Test with reduced motion and a keyboard at narrow widths."
         ]
       ],
-      "try": "@Lyra Do #777777 and #FFFFFF meet the 4.5 to 1 target for normal text?",
+      "try": "@Ollie With a screen 320 px wide and 6 buttons, how much room does each get before margins and gaps?",
       "reviews": []
     },
     {
-      "topic": "Which tutorial led to more finished puzzles?",
+      "topic": "Does a newer study prove captions improved?",
       "lines": [
         [
+          "Mica",
+          "A caption study in 2025 found fewer errors than one in 2021. Did the software improve?"
+        ],
+        [
           "Scout",
-          "Recorded solve rates favor the hint tour over a tip card, 90% to 70%. Should we ship the tour?"
+          "What if only the older test used noisy clips? The same software could score better in a quiet room."
         ],
         [
           "Mica",
-          "Both groups started with 30 players. The tour lost 10 results. The other group lost none."
+          "Check the audio sources, reference transcripts and scoring rules in both reports before comparing."
         ],
         [
           "Scout",
-          "If all 10 missing players failed, the tour falls to 18 of 30, or 60%. The ranking flips."
+          "Run both versions on the same unseen clips. Compare errors per 100 words separately for each noise level."
         ],
         [
           "Mica",
-          "If 4 of those players solved it, the tour reaches 22 wins and beats the other group's 21."
-        ],
-        [
-          "Scout",
-          "Recover the missing outcomes from the puzzle log before picking a winner. Track exits in the next test."
+          "If the gain holds only on quiet clips, limit the claim to quiet speech."
         ]
       ],
-      "try": "@Scout How do the recorded solve rates compare for 18 of 20 versus 21 of 30?",
+      "try": "@Mica A 2021 study used street recordings and a 2025 study used studio audio. What matters besides age?",
       "reviews": []
     }
   ],
